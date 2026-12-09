@@ -30,7 +30,9 @@ func (p *UniqByLine) Process(issues []*result.Issue) ([]*result.Issue, error) {
 		return issues, nil
 	}
 
-	return filterIssuesUnsafe(issues, p.shouldPassIssue), nil
+	orderedIssues := sortIssuesByLinePreference(issues)
+
+	return filterIssuesUnsafe(orderedIssues, p.shouldPassIssue), nil
 }
 
 func (*UniqByLine) Finish() {}

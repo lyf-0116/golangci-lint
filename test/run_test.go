@@ -383,7 +383,7 @@ func TestSortedResults(t *testing.T) {
 		Runner().
 		Run().
 		ExpectExitCode(exitcodes.IssuesFound).ExpectOutputEq(
-		"testdata/sort_results/main.go:15:13: Error return value is not checked (errcheck)" + "\n" +
+		"testdata/sort_results/main.go:15:2: SA4017: returnError doesn't have side effects and its return value is ignored (staticcheck)" + "\n" +
 			"testdata/sort_results/main.go:12:5: var db is unused (unused)" + "\n",
 	)
 }

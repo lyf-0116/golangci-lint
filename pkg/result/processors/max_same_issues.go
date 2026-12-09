@@ -36,7 +36,9 @@ func (p *MaxSameIssues) Process(issues []*result.Issue) ([]*result.Issue, error)
 		return issues, nil
 	}
 
-	return filterIssuesUnsafe(issues, func(issue *result.Issue) bool {
+	orderedIssues := sortIssuesCanonically(issues)
+
+	return filterIssuesUnsafe(orderedIssues, func(issue *result.Issue) bool {
 		p.textCounter[issue.Text]++ // always inc for stat
 
 		return p.textCounter[issue.Text] <= p.limit
@@ -67,7 +69,11 @@ func walkStringToIntMapSortedByValue(m map[string]int, walk func(k string, v int
 	}
 
 	sort.Slice(ss, func(i, j int) bool {
-		return ss[i].Value > ss[j].Value
+		if ss[i].Value != ss[j].Value {
+			return ss[i].Value > ss[j].Value
+		}
+
+		return ss[i].Key < ss[j].Key
 	})
 
 	for _, kv := range ss {

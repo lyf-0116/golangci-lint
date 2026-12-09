@@ -41,7 +41,9 @@ func (*MaxPerFileFromLinter) Name() string {
 }
 
 func (p *MaxPerFileFromLinter) Process(issues []*result.Issue) ([]*result.Issue, error) {
-	return filterIssuesUnsafe(issues, func(issue *result.Issue) bool {
+	orderedIssues := sortIssuesCanonically(issues)
+
+	return filterIssuesUnsafe(orderedIssues, func(issue *result.Issue) bool {
 		limit := p.maxPerFileFromLinterConfig[issue.FromLinter]
 		if limit == 0 {
 			return true

@@ -34,7 +34,9 @@ func (p *MaxFromLinter) Process(issues []*result.Issue) ([]*result.Issue, error)
 		return issues, nil
 	}
 
-	return filterIssuesUnsafe(issues, func(issue *result.Issue) bool {
+	orderedIssues := sortIssuesCanonically(issues)
+
+	return filterIssuesUnsafe(orderedIssues, func(issue *result.Issue) bool {
 		p.linterCounter[issue.FromLinter]++ // always inc for stat
 
 		return p.linterCounter[issue.FromLinter] <= p.limit

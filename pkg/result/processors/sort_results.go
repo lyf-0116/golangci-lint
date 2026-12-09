@@ -72,7 +72,9 @@ func (p SortResults) Process(issues []*result.Issue) ([]*result.Issue, error) {
 
 	comp := mergeComparators(cmps...)
 
-	slices.SortFunc(issues, func(a, b *result.Issue) int {
+	slices.SortFunc(issues, compareIssueIdentity)
+
+	slices.SortStableFunc(issues, func(a, b *result.Issue) int {
 		return comp(a, b)
 	})
 
